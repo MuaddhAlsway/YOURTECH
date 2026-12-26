@@ -1,6 +1,6 @@
+import Link from './LocalizedLink'
 import { useLanguage } from '../language'
 import { ArrowUpRight, Asterisk } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import '../styles/Footer.css';
 
 export default function Footer() {

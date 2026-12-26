@@ -1,8 +1,8 @@
+import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../../styles/OurProcess.css';

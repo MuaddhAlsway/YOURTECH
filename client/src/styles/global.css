@@ -50,11 +50,6 @@ main {
   background: #061b35;
 }
 
-.route-loading {
-  min-height: 40vh;
-  background: #061b35;
-}
-
 @media (max-width: 1023px) {
   main {
     padding-top: 86px;

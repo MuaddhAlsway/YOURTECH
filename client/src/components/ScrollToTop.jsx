@@ -1,3 +1,4 @@
+import { pagePath } from '../paths'
 import { useLanguage } from '../language'
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
@@ -7,7 +8,8 @@ import '../styles/ScrollToTop.css'
 export default function ScrollToTop() {
   const arabic = useLanguage() === 'ar'
   const [visible, setVisible] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname: route } = useLocation()
+  const pathname = pagePath(route)
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })

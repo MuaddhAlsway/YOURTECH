@@ -1,3 +1,4 @@
+import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 
 
@@ -8,7 +9,6 @@ import {
   useState,
   useCallback,
 } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   ArrowLeft,

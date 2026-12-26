@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#061b35" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>يورتيك | حلول رقمية وتطوير برمجيات</title>
-    <link rel="canonical" href="https://yourtech-woad.vercel.app/" />
+    <link rel="canonical" href="https://yourtech-woad.vercel.app/ar" />
     <meta name="robots" content="index, follow" />
     <meta name="description" content="من الرياض، نبني مواقع وتطبيقات ومنتجات رقمية للشركات في السعودية." />
     <meta property="og:locale" content="ar_SA" />
@@ -15,14 +15,50 @@
     <meta property="og:site_name" content="YOURTECH" />
     <meta property="og:title" content="يورتيك | نبني اللي جاي" />
     <meta property="og:description" content="من الرياض، نبني مواقع وتطبيقات ومنتجات رقمية للشركات في السعودية." />
-    <meta property="og:url" content="https://yourtech-woad.vercel.app/" />
+    <meta property="og:url" content="https://yourtech-woad.vercel.app/ar" />
     <meta property="og:image" content="https://yourtech-woad.vercel.app/yourtech-share.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Match the initial loading screen to the URL before React starts.
+      const prefix = location.pathname.split('/')[1]
+      let english = prefix === 'en'
+      if (!english && prefix !== 'ar') {
+        try { english = localStorage.getItem('site-language') === 'en' } catch {}
+      }
+      if (english) {
+        document.documentElement.lang = 'en'
+        document.documentElement.dir = 'ltr'
+      }
+    </script>
+    <link rel="stylesheet" href="/src/styles/PageLoader.css" />
   </head>
   <body>
+    <div id="page-loader" dir="ltr" role="status" aria-live="polite">
+      <div class="loader-top" lang="en" aria-hidden="true">
+        <strong>YOURTECH<sup>®</sup></strong>
+        <span><i></i> RIYADH &nbsp; / &nbsp; 24°38′ N</span>
+      </div>
+      <div class="loader-art" aria-hidden="true">
+        <canvas width="720" height="720"></canvas>
+        <svg viewBox="0 0 64 64" width="64" height="64">
+          <path d="M32 6v52M6 32h52M14 14l36 36M50 14 14 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="loader-footer">
+        <div class="loader-caption">
+          <span lang="ar" dir="rtl">نجهّز لك الصفحة…</span>
+          <span lang="en">Loading page…</span>
+          <span class="loader-time" aria-hidden="true">04.0</span>
+        </div>
+        <div class="loader-track" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script>
+      document.getElementById('page-loader').dataset.start = performance.now()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,3 +1,4 @@
+import { pagePath } from '../paths'
 import { useLanguage } from '../language'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
@@ -28,10 +29,11 @@ function setMeta(attribute, value, content) {
 
 export default function RouteSEO() {
   const arabic = useLanguage() === 'ar'
-  const { pathname } = useLocation()
+  const { pathname: route } = useLocation()
+  const pathname = pagePath(route).toLowerCase().replace(/\/+$/, '') || '/'
   useEffect(() => {
-    const page = arabic ? arabicPages[pathname] || { title: 'الصفحة مو موجودة | يورتيك', description: 'ما لقينا الصفحة اللي طلبتها.' } : pages[pathname] || { title: 'Page Not Found | YOURTECH', description: 'The requested YOURTECH page could not be found.' }
-    const url = `${site}${pathname === '/' ? '/' : pathname}`
+    const page = arabic ? arabicPages[pathname] || { title: '404 | الصفحة مو موجودة | يورتيك', description: 'ما لقينا الصفحة اللي طلبتها.' } : pages[pathname] || { title: '404 | Page Not Found | YOURTECH', description: 'The requested YOURTECH page could not be found.' }
+    const url = site + route
     document.title = page.title
     setMeta('property', 'og:locale', arabic ? 'ar_SA' : 'en_US')
     setMeta('name', 'description', page.description)
@@ -46,6 +48,6 @@ export default function RouteSEO() {
     let schema = document.getElementById('yourtech-route-schema')
     if (!schema) { schema = document.createElement('script'); schema.id = 'yourtech-route-schema'; schema.type = 'application/ld+json'; document.head.appendChild(schema) }
     schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': pathname === '/services' ? 'ProfessionalService' : 'Organization', name: 'YOURTECH', url: site, description: page.description, logo: `${site}/yourtech-mark.svg`, areaServed: 'Saudi Arabia' })
-  }, [pathname, arabic])
+  }, [pathname, arabic, route])
   return null
 }

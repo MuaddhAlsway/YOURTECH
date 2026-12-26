@@ -1,5 +1,5 @@
+import Link from './LocalizedLink'
 import { useLanguage } from '../language'
-import { Link } from 'react-router-dom'
 import '../styles/LegalPage.css'
 
 export default function LegalPage({ type = 'privacy' }) {

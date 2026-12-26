@@ -1,9 +1,11 @@
-import { useState, useLayoutEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { LanguageContext } from './language'
 import './styles/arabic.css'
 
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import PageLoader from "./components/PageLoader"
+import { localizedPath, pagePath } from "./paths"
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Home from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
@@ -25,7 +27,10 @@ function getInitialLanguage() {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState(getInitialLanguage)
+  const { pathname, search, hash } = useLocation()
+  const prefix = pathname.split('/')[1]
+  const localized = prefix === 'ar' || prefix === 'en'
+  const language = localized ? prefix : getInitialLanguage()
   const arabic = language === 'ar'
   useLayoutEffect(() => {
     document.documentElement.lang = arabic ? 'ar-SA' : 'en'
@@ -35,22 +40,27 @@ export default function App() {
     } catch { /* Keep the in-memory preference when storage is blocked. */ }
   }, [language, arabic])
 
+  if (!localized) {
+    return <Navigate replace to={{ pathname: localizedPath(language, pathname), search, hash }} />
+  }
+
   return (
     <LanguageContext.Provider value={language}>
       <RouteSEO />
-      <Navbar setLanguage={setLanguage} />
+      <Navbar />
 
       <main>
-        <Suspense fallback={<div className="route-loading" aria-label={arabic ? "جارٍ تحميل الصفحة" : "Loading page"} />}>
-        <Routes>
-         <Route path="/" element={<Home />} />
-           <Route path="/about" element={<About />} />
-           <Route path="/services" element={<Services />} />
-           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-           <Route path="/terms" element={<Terms />} />
-           <Route path="/contact" element={<Contact />} />
-           <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense key={pagePath(pathname)} fallback={<PageLoader />}>
+          <PageLoader ready />
+          <Routes>
+            <Route path="/:language" element={<Home />} />
+            <Route path="/:language/about" element={<About />} />
+            <Route path="/:language/services" element={<Services />} />
+            <Route path="/:language/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/:language/terms" element={<Terms />} />
+            <Route path="/:language/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </Suspense>
       </main>
       <ScrollToTop />

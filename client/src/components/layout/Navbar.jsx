@@ -1,10 +1,12 @@
+import { localizedPath, pagePath } from '../../paths'
+import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 
 import { useEffect, useRef, useState } from 'react';
 import {
   NavLink,
-  Link,
   useLocation,
+  useNavigate,
 } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -51,12 +53,14 @@ const NAV_ITEMS = [
   { path: '/contact', key: 'contact' },
 ];
 
-export default function Navbar({ setLanguage }) {
+export default function Navbar() {
   const { pathname } = useLocation()
-  return <Navigation key={pathname} setLanguage={setLanguage} />
+  return <Navigation key={pagePath(pathname)} />
 }
 
-function Navigation({ setLanguage }) {
+function Navigation() {
+  const navigate = useNavigate()
+  const { pathname, search, hash } = useLocation()
   const language = useLanguage()
   const arabic = language === 'ar'
   const [menuOpen, setMenuOpen] = useState(false);
@@ -157,10 +161,8 @@ function Navigation({ setLanguage }) {
   }, [menuOpen]);
 
   const toggleLanguage = () => {
-    setLanguage((prev) => {
-      const next = prev === 'en' ? 'ar' : 'en';
-      return next;
-    });
+    const next = arabic ? 'en' : 'ar'
+    navigate({ pathname: localizedPath(next, pagePath(pathname)), search, hash })
   };
 
   return (
@@ -193,7 +195,7 @@ function Navigation({ setLanguage }) {
             {links.slice(0, 3).map((item) => (
               <NavLink
                 key={item.path}
-                to={item.path}
+                to={localizedPath(language, item.path)}
                 end={item.path === '/'}
                 className={({ isActive }) =>
                   `navbar__nav-link ${
@@ -281,7 +283,7 @@ function Navigation({ setLanguage }) {
             {links.map((item, index) => (
               <NavLink
                 key={item.path}
-                to={item.path}
+                to={localizedPath(language, item.path)}
                 end={item.path === '/'}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>

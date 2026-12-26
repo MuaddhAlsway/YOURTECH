@@ -1,7 +1,7 @@
+import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 import { useState } from 'react';
 import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import studioImage from '../../assets/optimized/Hero010-desktop.webp';
 import studioImage640 from '../../assets/optimized/Hero010-preview-640.webp';
 import studioImage960 from '../../assets/optimized/Hero010-preview-960.webp';

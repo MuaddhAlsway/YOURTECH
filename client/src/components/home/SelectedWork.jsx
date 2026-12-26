@@ -1,7 +1,7 @@
+import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import fashionImage from '../../assets/projects/optimized/Fashion.webp';
 import tableImage from '../../assets/projects/optimized/TheTable.webp';
 import mustangImage from '../../assets/projects/optimized/MustangGarage.webp';

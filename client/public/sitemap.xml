@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yourtech-woad.vercel.app/</loc></url>
-  <url><loc>https://yourtech-woad.vercel.app/about</loc></url>
-  <url><loc>https://yourtech-woad.vercel.app/services</loc></url>
-  <url><loc>https://yourtech-woad.vercel.app/contact</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/ar</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/ar/about</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/ar/services</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/ar/contact</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/ar/privacy-policy</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/ar/terms</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/en</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/en/about</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/en/services</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/en/contact</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/en/privacy-policy</loc></url>
+  <url><loc>https://yourtech-woad.vercel.app/en/terms</loc></url>
 </urlset>
