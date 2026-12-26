@@ -16,48 +16,8 @@ const AboutHero = () => {
   const imageRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: {
-          ease: 'power3.out',
-        },
-      });
-
-      tl.from('.about-hero__eyebrow', {
-        y: 20,
-        opacity: 0,
-        duration: 0.7,
-      })
-        .from(
-          '.about-hero__line',
-          {
-            yPercent: 110,
-            opacity: 0,
-            duration: 1.1,
-            stagger: 0.15,
-          },
-          '-=0.35'
-        )
-        .from(
-          '.about-hero__visual',
-          {
-            y: 70,
-            opacity: 0,
-            scale: 0.95,
-            duration: 1.2,
-          },
-          '-=0.8'
-        )
-        .from(
-          '.about-hero__bottom',
-          {
-            y: 25,
-            opacity: 0,
-            duration: 0.8,
-          },
-          '-=0.5'
-        );
-
       gsap.to(imageRef.current, {
         yPercent: 12,
         ease: 'none',
@@ -78,7 +38,7 @@ const AboutHero = () => {
       sectionRef.current?.nextElementSibling;
 
     nextSection?.scrollIntoView({
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       block: 'start',
     });
   };

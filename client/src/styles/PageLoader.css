@@ -92,12 +92,6 @@ html:lang(ar) .loader-track { transform: scaleX(-1); }
   .loader-art { width: 63vh; top: 45%; }
   .loader-caption { margin-bottom: 6px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #page-loader.loader-ready {
-    clip-path: inset(0 0 100%);
-    transition: clip-path 450ms cubic-bezier(.76,0,.24,1);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .loader-art svg { animation: none; }
 }

@@ -1,3 +1,4 @@
+import { services } from '../../data/services'
 import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 
@@ -23,78 +24,12 @@ import '../../styles/ServicesShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const services = [
-  {
-    id: 'web',
-    number: '01',
-    en: {
-      category: 'DIGITAL ENGINEERING',
-      title: 'Web Development',
-      description:
-        'High-performance websites and web applications engineered for speed, accessibility, and scale.',
-    },
-    ar: {
-      category: 'الهندسة الرقمية',
-      title: 'تطوير المواقع',
-      description:
-        'مواقع وتطبيقات ويب عالية الأداء مصممة للسرعة وسهولة الوصول وقابلية التوسع.',
-    },
-  },
-  {
-    id: 'commerce',
-    number: '02',
-    en: {
-      category: 'DIGITAL COMMERCE',
-      title: 'E-Commerce Solutions',
-      description:
-        'Digital storefronts, seamless checkout experiences, and connected commerce operations.',
-    },
-    ar: {
-      category: 'التجارة الرقمية',
-      title: 'حلول التجارة الإلكترونية',
-      description:
-        'متاجر إلكترونية وتجارب شراء سلسة وأنظمة متكاملة لإدارة العمليات التجارية.',
-    },
-  },
-  {
-    id: 'design',
-    number: '03',
-    en: {
-      category: 'CREATIVE EXPERIENCE',
-      title: 'UI/UX Design',
-      description:
-        'Human-centered digital experiences that balance visual identity with effortless usability.',
-    },
-    ar: {
-      category: 'التجربة الإبداعية',
-      title: 'تصميم واجهات وتجربة المستخدم',
-      description:
-        'تجارب رقمية تتمحور حول الإنسان وتجمع بين الهوية البصرية وسهولة الاستخدام.',
-    },
-  },
-  {
-    id: 'software',
-    number: '04',
-    en: {
-      category: 'BUSINESS SYSTEMS',
-      title: 'Custom Software',
-      description:
-        'Purpose-built dashboards, platforms, and business systems designed around real workflows.',
-    },
-    ar: {
-      category: 'أنظمة الأعمال',
-      title: 'تطوير الأنظمة المخصصة',
-      description:
-        'لوحات تحكم ومنصات وأنظمة مخصصة تلائم احتياجات الأعمال وعملياتها الفعلية.',
-    },
-  },
-];
 
 const serviceCount = String(services.length).padStart(2, '0');
 
 const translations = {
   en: {
-    eyebrow: '05 / OUR CAPABILITIES',
+    eyebrow: 'OUR CAPABILITIES',
     heading: "WE DON'T JUST BUILD.",
     accent: "WE CREATE WHAT'S NEXT.",
     subtitle: 'Four disciplines. One connected digital ecosystem.',
@@ -106,7 +41,7 @@ const translations = {
     gallery: 'Interactive services gallery',
   },
   ar: {
-    eyebrow: '05 / خدماتنا',
+    eyebrow: 'خدماتنا',
     heading: 'نحن لا نكتفي بالتطوير.',
     accent: 'بل نصنع اللي بعده.',
     subtitle: 'أربعة تخصصات. منظومة رقمية متكاملة.',
@@ -128,11 +63,11 @@ export default function ServicesShowcase() {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const cardsRef = useRef([]);
-  const activeRef = useRef(2);
+  const activeRef = useRef(0);
   const dragRef = useRef(null);
   const animationRef = useRef(null);
 
-  const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const t = translations[language];
@@ -512,7 +447,7 @@ export default function ServicesShowcase() {
           </div>
 
           <Link
-            to="/services"
+            to={'/services?service=' + activeService.id}
             className="services-showcase__detail-link"
           >
             <span>{t.view}</span>

@@ -22,7 +22,7 @@ const copy = {
     headingTwo: "Let's Work Together.",
     description:
       'Have an idea, a challenge, or something ambitious in mind? Let’s explore what we can create together.',
-    button: 'Start a Project',
+    button: 'Start a project',
     bottomLeft: 'GOOD IDEAS DESERVE GREAT EXECUTION.',
     bottomRight: 'YOUR NEXT MOVE STARTS HERE.',
     floatingLabel: 'PROJECT BRIEF',

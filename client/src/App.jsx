@@ -3,6 +3,7 @@ import { LanguageContext } from './language'
 import './styles/arabic.css'
 
 import { lazy, Suspense } from 'react';
+import PageMotion from './components/PageMotion'
 import PageLoader from "./components/PageLoader"
 import { localizedPath, pagePath } from "./paths"
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
@@ -11,6 +12,7 @@ import Home from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
 import RouteSEO from './components/RouteSEO';
 
+const Portfolio = lazy(() => import('./pages/Portfolio'))
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -52,9 +54,11 @@ export default function App() {
       <main>
         <Suspense key={pagePath(pathname)} fallback={<PageLoader />}>
           <PageLoader ready />
+          <PageMotion />
           <Routes>
             <Route path="/:language" element={<Home />} />
             <Route path="/:language/about" element={<About />} />
+            <Route path="/:language/portfolio" element={<Portfolio />} />
             <Route path="/:language/services" element={<Services />} />
             <Route path="/:language/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/:language/terms" element={<Terms />} />

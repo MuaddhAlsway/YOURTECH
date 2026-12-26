@@ -9,10 +9,10 @@ html:lang(ar) #root :is(p, label, textarea) { line-height: 1.75; }
 html:lang(ar) #root :is(.contact-service-select,.contact-service-menu button,.service-lens__choices button,.services-hero__service-copy) { text-align: start; }
 html:lang(ar) #root :is(.navbar__language,.site-footer__brand,a[href^="mailto:"]) { direction: ltr; unicode-bidi: isolate; }
 html:lang(ar) #root :is(.lucide-arrow-up-right,.lucide-arrow-down-right) { scale: -1 1; }
-html:lang(ar) .about-hero::before { content: "عنّا / 001"; }
-html:lang(ar) .about-hero__visual::before { content: "صورة 01 / الثقافة الرقمية"; }
-html:lang(ar) .about-hero__eyebrow span:first-child::before { content: "العدد 01 / "; }
-html:lang(ar) .about-hero__top::after { content: "النظام / 001"; }
-html:lang(ar) .lets-build-future__content::after { content: "المستقبل / قيد التنفيذ"; }
-html:lang(ar) .who-we-are__stage::before { content: "عنّا / 002"; }
-html:lang(ar) .who-we-are__monogram::after { content: "المجلّد الأول"; }
+html:lang(ar) .about-hero::before { content: "عنّــا / 001"; }
+html:lang(ar) .about-hero__visual::before { content: "صورة 01 / الثقــافة الرقمية"; }
+html:lang(ar) .about-hero__eyebrow span:first-child::before { content: "العــدد 01 / "; }
+html:lang(ar) .about-hero__top::after { content: "النظــام / 001"; }
+html:lang(ar) .lets-build-future__content::after { content: "المستــقبل / قيد التنفيذ"; }
+html:lang(ar) .who-we-are__stage::before { content: "عنّــا / 002"; }
+html:lang(ar) .who-we-are__monogram::after { content: "المجــلّد الأول"; }

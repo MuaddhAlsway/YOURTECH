@@ -1,0 +1,10 @@
+{
+  "mock": true,
+  "attempts": 4,
+  "unique": 1,
+  "invalidBlocked": true,
+  "offline": true,
+  "failed": true,
+  "lostResponse": true,
+  "success": true
+}

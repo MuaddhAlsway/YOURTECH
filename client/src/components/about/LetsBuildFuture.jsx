@@ -1,3 +1,4 @@
+import Link from '../LocalizedLink'
 import { useLanguage } from '../../language'
 import { ArrowUpRight } from 'lucide-react'
 import '../../styles/about/LetsBuildFuture.css'
@@ -11,7 +12,7 @@ function LetsBuildFuture() {
     <div className="lets-build-future__content">
       <p className="lets-build-future__kicker">{arabic ? "الفكرة الحلوة ما تنتظر" : "A GOOD IDEA SHOULD NOT WAIT"}</p>
       <h2 id="future-title">{arabic ? "خلّنا نرسم" : "Shape what’s"}<br /><em>{arabic ? "اللي جاي." : "next."}</em></h2>
-      <a className="lets-build-future__button" href="mailto:hello@yourtech.com"><span>{arabic ? "خلّنا نتكلّم" : "START A CONVERSATION"}</span><b><ArrowUpRight size={25} /></b></a>
+      <Link className="lets-build-future__button" to="/contact"><span>{arabic ? "ابدأ مشروعك" : "Start a project"}</span><b><ArrowUpRight size={25} /></b></Link>
     </div>
     <div className="lets-build-future__orbit" aria-hidden="true"><span>{arabic ? "فكرتك" : "YOUR IDEA"}</span><i>✳</i></div>
     <footer className="lets-build-future__footer"><span>{arabic ? "استراتيجية / تصميم / تقنية" : "STRATEGY / DESIGN / TECHNOLOGY"}</span><span>HELLO@YOURTECH.COM</span></footer>

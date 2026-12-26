@@ -1,0 +1,15 @@
+[
+  ".navbar__island a[href=\"/ar/portfolio\"] + reload + back",
+  ".selected-work__constellation-footer a + reload + back",
+  ".site-footer a[href=\"/ar/portfolio\"] + reload + back",
+  "swipe 01 to 02",
+  "home to correct service",
+  "preselection web-development",
+  "preselection ui-ux-design",
+  "preselection ecommerce",
+  "preselection saas-software",
+  "filter + case + similar request + language",
+  "contact footer focuses name",
+  "mobile gallery",
+  "404"
+]

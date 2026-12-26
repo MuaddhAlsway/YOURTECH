@@ -1,0 +1,102 @@
+[
+  {
+    "vw": 320,
+    "lang": "ar-SA",
+    "overflow": 0,
+    "cta": 410.15625,
+    "heading": 281.625,
+    "height": 6930,
+    "nav": 280,
+    "paint": 476
+  },
+  {
+    "vw": 390,
+    "lang": "ar-SA",
+    "overflow": 0,
+    "cta": 430.5,
+    "heading": 343.21875,
+    "height": 7036,
+    "nav": 350,
+    "paint": 80
+  },
+  {
+    "vw": 430,
+    "lang": "ar-SA",
+    "overflow": 0,
+    "cta": 405.34375,
+    "heading": 378.40625,
+    "height": 7103,
+    "nav": 390,
+    "paint": 72
+  },
+  {
+    "vw": 768,
+    "lang": "ar-SA",
+    "overflow": 0,
+    "cta": 551.484375,
+    "heading": 337.921875,
+    "height": 8021,
+    "nav": 728,
+    "paint": 144
+  },
+  {
+    "vw": 1440,
+    "lang": "ar-SA",
+    "overflow": 0,
+    "cta": 734.40625,
+    "heading": 633.609375,
+    "height": 8749,
+    "nav": 1376,
+    "paint": 112
+  },
+  {
+    "vw": 320,
+    "lang": "en",
+    "overflow": 0,
+    "cta": 463.3125,
+    "heading": 281.625,
+    "height": 7315,
+    "nav": 280,
+    "paint": 40
+  },
+  {
+    "vw": 390,
+    "lang": "en",
+    "overflow": 0,
+    "cta": 399.234375,
+    "heading": 343.21875,
+    "height": 7032,
+    "nav": 350,
+    "paint": 44
+  },
+  {
+    "vw": 430,
+    "lang": "en",
+    "overflow": 0,
+    "cta": 407.484375,
+    "heading": 378.40625,
+    "height": 7108,
+    "nav": 390,
+    "paint": 48
+  },
+  {
+    "vw": 768,
+    "lang": "en",
+    "overflow": 0,
+    "cta": 559.1875,
+    "heading": 337.921875,
+    "height": 7840,
+    "nav": 728,
+    "paint": 80
+  },
+  {
+    "vw": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "cta": 714.75,
+    "heading": 633.609375,
+    "height": 8889,
+    "nav": 1376,
+    "paint": 60
+  }
+]

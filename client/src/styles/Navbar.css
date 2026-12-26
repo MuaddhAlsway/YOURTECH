@@ -465,3 +465,5 @@
     transition-delay: 0ms !important;
   }
 }
+
+@media(max-width:1023px){.navbar__mobile-link{padding-block:clamp(8px,1.5svh,16px)}.navbar__mobile-inner{padding-top:94px}}

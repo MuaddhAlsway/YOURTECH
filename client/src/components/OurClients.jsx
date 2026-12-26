@@ -1,25 +1,72 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { Asterisk } from 'lucide-react'
 import { useLanguage } from '../language'
-import { useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { clients } from '../data/clients';
-import '../styles/OurClients.css';
+import { clients } from '../data/clients'
+import '../styles/PartnerBand.css'
 
-export default function OurClients() {
-  const language = useLanguage()
-  const arabic = language === 'ar'
-  const rail = useRef(null);
-  const ar = language === 'ar';
-  const loopedClients = [...clients, ...clients, ...clients];
+function Dunes() {
+  const artwork = useRef(null)
+
+  useEffect(() => {
+    const svg = artwork.current
+    const motion = gsap.matchMedia()
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const wave = gsap.to(svg.querySelectorAll('path'), {
+        attr: {
+          d: i => `M-60 ${100 - i * 2} C180 ${-45 + i * 9} 460 ${220 - i * 8} 745 ${86 + i} S1220 ${205 - i * 10} 1500 ${30 + i * 4}`
+        },
+        duration: 5.5,
+        ease: 'sine.inOut',
+        stagger: { each: .065, repeat: -1, yoyo: true },
+        paused: true
+      })
+      const observer = new IntersectionObserver(([entry]) => {
+        wave.paused(!entry.isIntersecting)
+      })
+      observer.observe(svg)
+      return () => observer.disconnect()
+    })
+    return () => motion.revert()
+  }, [])
 
   return (
-    <section className={`our-clients our-clients--rail ${ar ? 'is-arabic' : 'is-english'}`} dir={ar ? 'rtl' : 'ltr'} aria-labelledby="clients-title">
-      <div className="our-clients__rail-head"><div><span>{arabic ? "07 / عملاؤنا" : "07 / OUR CLIENTS"}</span><h2 id="clients-title">{arabic ? "بنينا سوا." : "Built Together."} <em>{arabic ? "وكبرنا سوا." : "Grown Together."}</em></h2></div><p>{ar ? 'العلامات التجارية والأعمال التي تعاونّا معها.' : "Brands and businesses we've collaborated with."}</p></div>
-      <div className="our-clients__rail" ref={rail}>
-        <div className="our-clients__rail-track" style={{ animation: `${ar ? 'our-clients-arabic' : 'our-clients-english'} 42s linear infinite` }}>
-          {loopedClients.map((client, index) => <a className="our-clients__rail-card" key={`${client.id}-${index}`} href={client.website || '#'} onClick={(event) => !client.website && event.preventDefault()} target={client.website ? '_blank' : undefined} rel="noopener noreferrer">{client.logo ? <img loading="lazy" onLoad={(event) => event.currentTarget.classList.add('is-loaded')} src={client.logo} alt={client.name} /> : <strong>{client.name}</strong>}<ArrowUpRight className="our-clients__rail-arrow" size={18} /></a>)}
-        </div>
-      </div>
-      <footer className="our-clients__rail-footer"><span>{ar ? 'مرّر للاستكشاف' : 'Scroll to explore'}</span><span>YOURTECH®</span></footer>
+    <svg ref={artwork} className="partner-dunes" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="dune-light">
+          <stop stopColor="#126bf3" />
+          <stop offset=".22" stopColor="#7aaeff" />
+          <stop offset=".47" stopColor="#134997" />
+          <stop offset=".76" stopColor="#468aff" />
+          <stop offset="1" stopColor="#004ac9" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#dune-light)" strokeWidth=".9">
+        {Array.from({ length: 27 }, (_, i) => (
+          <path key={i} opacity={.26 + i * .014}
+            d={`M-60 ${20 + i * 5} C240 ${255 - i * 11} 356 ${-16 + i * 6} 685 ${103 + i * 2} S1110 ${-108 + i * 12} 1500 ${96 - i * 2}`} />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+export default function OurClients() {
+  const ar = useLanguage() === 'ar'
+  return (
+    <section className="partner-band" aria-labelledby="partner-title">
+      <h2 id="partner-title" aria-label={ar ? 'من عملائنا' : undefined}>
+        <Asterisk aria-hidden="true" strokeWidth={2.5} />
+        {ar ? 'من عمــــــلائنا' : 'Our clients'}
+      </h2>
+      <ul className="partner-marks">
+        {clients.map(client => (
+          <li key={client.id} className={`partner-mark partner-mark--${client.id}`}>
+            <img src={client.logo} alt={client.name} />
+          </li>
+        ))}
+      </ul>
+      <Dunes />
     </section>
-  );
+  )
 }

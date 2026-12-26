@@ -8,12 +8,12 @@ import '../styles/ScrollToTop.css'
 export default function ScrollToTop() {
   const arabic = useLanguage() === 'ar'
   const [visible, setVisible] = useState(false)
-  const { pathname: route } = useLocation()
+  const { pathname: route, search, hash } = useLocation()
   const pathname = pagePath(route)
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-  }, [pathname])
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname, search, hash])
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 500)

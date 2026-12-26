@@ -19,11 +19,11 @@ import '../../styles/Navbar.css';
 
 const translations = {
   en: {
-    home: 'Home',
+    home: 'Home', work: 'Our work',
     about: 'About Us',
     services: 'Services',
     contact: 'Contact',
-    cta: "Let's Talk",
+    cta: "Start a project",
     tagline: 'BUILDING WHAT COMES NEXT.',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
@@ -32,11 +32,11 @@ const translations = {
     homeLabel: 'YourTech — Home',
   },
   ar: {
-    home: 'الرئيسية',
+    home: 'الرئيسية', work: 'أعمالنا',
     about: 'من نحن',
     services: 'خدماتنا',
     contact: 'تواصل معنا',
-    cta: 'خلّنا نتكلم',
+    cta: 'ابدأ مشروعك',
     tagline: 'نصنع مستقبل التقنية.',
     openMenu: 'فتح قائمة التنقل',
     closeMenu: 'إغلاق قائمة التنقل',
@@ -50,6 +50,7 @@ const NAV_ITEMS = [
   { path: '/', key: 'home' },
   { path: '/about', key: 'about' },
   { path: '/services', key: 'services' },
+  { path: '/portfolio', key: 'work' },
   { path: '/contact', key: 'contact' },
 ];
 
@@ -192,7 +193,7 @@ function Navigation() {
           aria-label={t.navigation}
         >
           <div className="navbar__island-links">
-            {links.slice(0, 3).map((item) => (
+            {links.filter(item => item.key !== 'contact').map((item) => (
               <NavLink
                 key={item.path}
                 to={localizedPath(language, item.path)}
@@ -275,7 +276,7 @@ function Navigation() {
             </span>
 
             <span className="navbar__mobile-count">
-              001 — 004
+              001 — {String(links.length).padStart(3, '0')}
             </span>
           </div>
 

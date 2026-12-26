@@ -1,0 +1,81 @@
+.partner-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(30px, 3.2vw, 54px) 6vw clamp(88px, 9vw, 154px);
+  background: radial-gradient(ellipse at 50% 115%, #0c325f, transparent 75%), #031326;
+  color: #eef4ff;
+}
+
+.partner-band h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.partner-band h2:lang(ar) { font-size: clamp(23px, 2vw, 32px); }
+.partner-band h2 svg { color: #d1ff42; width: 1.1em; height: 1.1em; }
+.partner-band h2::before, .partner-band h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-inline: 1.6vw;
+  background: linear-gradient(90deg, transparent, #91baff66);
+}
+.partner-band h2::after, .partner-band:dir(rtl) h2::before { transform: scaleX(-1); }
+.partner-band:dir(rtl) h2::after { transform: none; }
+
+.partner-marks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: clamp(22px, 2.5vw, 44px) auto 0;
+  padding: 0;
+  max-width: 1400px;
+  list-style: none;
+}
+
+.partner-mark {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: clamp(80px, 8vw, 128px);
+  mix-blend-mode: screen;
+}
+
+.partner-mark img {
+  position: absolute;
+  width: 78%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.25);
+  opacity: .94;
+}
+.partner-mark--2 img { height: 67%; }
+.partner-mark--3 img { height: 148%; width: 90%; filter: grayscale(1) brightness(2.1) contrast(1.35); clip-path: inset(12% 0 18%); }
+.partner-mark--4 img { height: 134%; filter: grayscale(1) invert(1) contrast(4) brightness(1.8); }
+.partner-mark--5 img { height: 108%; }
+
+.partner-dunes {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(80px, 8.8vw, 150px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 700px) {
+  .partner-marks { grid-template-columns: repeat(6, 1fr); row-gap: 14px; }
+  .partner-mark { grid-column: span 2; height: clamp(56px, 14vw, 78px); }
+  .partner-mark:nth-child(-n+2) { grid-column: span 3; }
+  .partner-mark--1 img { width: 90%; }
+  .partner-mark--3 img { width: 100%; height: 165%; }
+  .partner-mark--4 img { width: 100%; height: 142%; }
+  .partner-dunes { height: 85px; }
+}

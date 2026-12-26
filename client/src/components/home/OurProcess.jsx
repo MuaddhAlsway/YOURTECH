@@ -412,8 +412,8 @@ function OurProcess() {
           <Link to="/contact" className="op-footer-link">
             <span>
               {isArabic
-                ? 'لنبدأ مشروعك'
-                : 'LET’S BUILD TOGETHER'}
+                ? 'ابدأ مشروعك'
+                : 'Start a project'}
             </span>
             <ArrowUpRight size={22} aria-hidden="true" />
           </Link>

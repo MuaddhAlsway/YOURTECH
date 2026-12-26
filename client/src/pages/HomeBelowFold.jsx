@@ -1,3 +1,4 @@
+import FAQ from '../components/FAQ'
 import AboutPreview from '../components/home/AboutPreview';
 import ServicesShowcase from '../components/home/ServicesShowcase';
 import SelectedWork from '../components/home/SelectedWork';
@@ -10,11 +11,12 @@ export default function HomeBelowFold() {
   return (
     <>
       <section id="next-section" className="home__below-fold">
-        <AboutPreview />
+        <OurClients />
         <ServicesShowcase />
         <SelectedWork />
+        <AboutPreview />
         <OurProcess />
-        <OurClients />
+        <FAQ />
         <StartProject />
       </section>
       <Footer />

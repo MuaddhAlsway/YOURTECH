@@ -20,7 +20,7 @@ export default function AboutPreview() {
   const arabic = language === 'ar'
   const [active, setActive] = useState(0);
   const ar = language === 'ar';
-  const copy = ar ? { eyebrow: 'عن يورتيك / ٠٠١', title: 'ما ننتظر المستقبل.', accent: 'حنّا نصنعه.', body: 'استوديو تقني إبداعي يجمع الاستراتيجية والتصميم والهندسة لصناعة تجارب رقمية لها معنى.', cta: 'اكتشف قصتنا', next: 'الفصل التالي', label: 'قصة يورتيك' } : { eyebrow: 'ABOUT YOURTECH / 001', title: 'We do not chase the future.', accent: 'We build it.', body: 'A creative technology studio combining strategy, design, and engineering to create digital experiences with meaning.', cta: 'Discover our story', next: 'Next chapter', label: 'The YourTech story' };
+  const copy = ar ? { eyebrow: 'عن يورتيك / ٠٠١', title: 'ليش يورتيك؟', accent: 'فريق واحد.', body: 'نخطّط ونصمّم ونبرمج معك من الفكرة للإطلاق.', cta: 'اكتشف قصتنا', next: 'الفصل التالي', label: 'قصة يورتيك' } : { eyebrow: 'ABOUT YOURTECH / 001', title: 'Why YourTech?', accent: 'One team.', body: 'We plan, design and build with you from idea to launch.', cta: 'Discover our story', next: 'Next chapter', label: 'The YourTech story' };
 
 
 
