@@ -8,8 +8,8 @@ export default function ServiceLens() {
   const arabic = useLanguage() === 'ar'
   const lenses = [
   ['01', (arabic ? "عندي فكرة" : "I have an idea"), (arabic ? "خلّنا نوضّح ملامحها." : "Give it a clear shape."), [(arabic ? "الاستراتيجية" : "Strategy"), (arabic ? "تجربة المستخدم والواجهات" : "UI/UX Design"), (arabic ? "تطوير المواقع" : "Web Development")]],
-  ['02', (arabic ? "أبي أكبر مشروعي" : "I need to grow"), (arabic ? "نبني لك نظام يواكب نموّك." : "Build the system behind the momentum."), [(arabic ? "التجارة الإلكترونية" : "E-commerce"), (arabic ? "الأنظمة والتطبيقات" : "Systems & Applications")]],
-  ['03', (arabic ? "أبي أطوّر مشروعي" : "I need to evolve"), (arabic ? "نحدّد سوا وش تحتاج النسخة الجاية." : "Make the next version feel inevitable."), [(arabic ? "تجربة المستخدم والواجهات" : "UI/UX Design"), (arabic ? "تطوير المواقع" : "Web Development"), (arabic ? "الأنظمة والتطبيقات" : "Systems & Applications")]],
+  ['02', (arabic ? "أبي أكبر مشروعي" : "I need to grow"), (arabic ? "نبني لك نظام يواكب نموّك." : "Build the system behind the momentum."), [(arabic ? "التجارة الإلكترونية" : "E-commerce"), (arabic ? "الأنظمة" : "Systems")]],
+  ['03', (arabic ? "أبي أطوّر مشروعي" : "I need to evolve"), (arabic ? "نحدّد سوا وش تحتاج النسخة الجاية." : "Make the next version feel inevitable."), [(arabic ? "تجربة المستخدم والواجهات" : "UI/UX Design"), (arabic ? "تطوير المواقع" : "Web Development"), (arabic ? "الأنظمة" : "Systems")]],
 ]
   const [active, setActive] = useState(0)
   const lens = lenses[active]

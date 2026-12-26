@@ -28,10 +28,10 @@ export const services = [
   },
   {
     id: 'saas-software', number: '04', example: 'table',
-    ar: { title: 'الأنظمة والتطبيقات', category: 'أنظمة الأعمال', description: 'نطوّر حلول مخصّصة لإدارة عملياتك وتسهيل المهام المتكرّرة.',
+    ar: { title: 'الأنظمة', category: 'أنظمة الأعمال', description: 'نطوّر حلول مخصّصة لإدارة عملياتك وتسهيل المهام المتكرّرة.',
       audience: 'للفرق اللي تدير حجوزات أو طلبات أو عمليات داخلية.', problem: 'تكرار الإدخال وتشتّت البيانات بين أكثر من أداة.',
       outputs: ['تصميم سير العمل', 'لوحة تحكّم', 'صلاحيات للمستخدمين'], question: 'تقدرون تربطون النظام بأدواتنا؟', answer: 'نراجع واجهات الربط والصلاحيات ونحدّد المتاح ضمن العرض.' },
-    en: { title: 'Systems & Applications', category: 'Business systems', description: 'We develop custom software to manage operations and streamline recurring tasks.',
+    en: { title: 'Systems', category: 'Business systems', description: 'We develop custom software to manage operations and streamline recurring tasks.',
       audience: 'Teams managing bookings, orders or internal operations.', problem: 'Repeated data entry and information split between tools.',
       outputs: ['Workflow design', 'Dashboard', 'User permissions'], question: 'Can it connect to existing tools?', answer: 'We review integration options and permissions before confirming scope.' }
   }

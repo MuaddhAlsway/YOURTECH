@@ -7,7 +7,7 @@ import { useLocation } from 'react-router-dom'
 const site = 'https://yourtech-woad.vercel.app'
 const arabicPages = {
   '/portfolio': { title: 'أعمالنا | يورتيك', description: 'تصفّح مشاريعنا حسب نوع الخدمة واكتشف تفاصيل كل مشروع.' },
-  '/': { title: 'يورتيك | حلول رقمية وتطوير برمجيات', description: 'نبني مواقع وتطبيقات ومنتجات رقمية للشركات في السعودية.' },
+  '/': { title: 'يورتيك | حلول رقمية وتطوير برمجيات', description: 'نبني مواقع وأنظمة ومنتجات رقمية للشركات في السعودية.' },
   '/about': { title: 'من حنّا | يورتيك', description: 'تعرّف على فريق يورتيك في الرياض وشغلنا في التصميم والتقنية.' },
   '/services': { title: 'خدماتنا | يورتيك', description: 'اكتشف خدماتنا في تطوير المواقع والتصميم والتجارة الإلكترونية والبرمجيات.' },
   '/contact': { title: 'تواصل معنا | يورتيك', description: 'علّمنا عن مشروعك وخلّنا نبدأ سوا.' },
@@ -18,9 +18,9 @@ const pages = {
   '/portfolio': { title: 'Our work | YOURTECH', description: 'Explore our work by service and see individual projects.' },
   '/privacy-policy': { title: 'Privacy Policy | YOURTECH', description: 'How we use and protect your information.' },
   '/terms': { title: 'Terms & Conditions | YOURTECH', description: 'Terms of use for YOURTECH.' },
-  '/': { title: 'YOURTECH | Digital Solutions & Software Development', description: 'YOURTECH builds digital products, websites, applications, and technology solutions for businesses in Saudi Arabia.' },
+  '/': { title: 'YOURTECH | Digital Solutions & Software Development', description: 'YOURTECH builds digital products, websites, systems, and technology solutions for businesses in Saudi Arabia.' },
   '/about': { title: 'About YOURTECH | Digital Innovation & Technology', description: 'Discover YOURTECH, a Riyadh-based studio focused on digital innovation, product development, design, and technology.' },
-  '/services': { title: 'Our Services | Web Development, UI/UX & Digital Solutions | YOURTECH', description: 'Explore YOURTECH services including website development, web applications, UI/UX design, e-commerce and custom applications.' },
+  '/services': { title: 'Our Services | Web Development, UI/UX & Digital Solutions | YOURTECH', description: 'Explore YOURTECH services including website development, UI/UX design, e-commerce and custom systems.' },
   '/contact': { title: 'Contact YOURTECH | Start Your Digital Project', description: 'Contact YOURTECH to discuss your website, application, digital product, or technology project.' },
 }
 
