@@ -440,7 +440,7 @@
 
 .hero__expertise-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 
@@ -550,10 +550,6 @@
   transform: translateX(-50%) scaleX(-1);
 }
 
-.hero[dir='rtl'] .hero__feature-controls {
-  flex-direction: row-reverse;
-}
-
 .hero[dir='rtl'] .hero__feature-controls svg {
   transform: scaleX(-1);
 }
@@ -593,9 +589,7 @@
     padding: 18px;
   }
 
-  .hero__expertise-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
 }
 
 @media (max-width: 900px) {

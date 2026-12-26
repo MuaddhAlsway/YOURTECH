@@ -1,3 +1,4 @@
+import { useLanguage } from '../../language'
 
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -33,7 +34,7 @@ const translations = {
     about: 'من نحن',
     services: 'خدماتنا',
     contact: 'تواصل معنا',
-    cta: 'لنتحدث',
+    cta: 'خلّنا نتكلم',
     tagline: 'نصنع مستقبل التقنية.',
     openMenu: 'فتح قائمة التنقل',
     closeMenu: 'إغلاق قائمة التنقل',
@@ -50,24 +51,17 @@ const NAV_ITEMS = [
   { path: '/contact', key: 'contact' },
 ];
 
-function getInitialLanguage() {
-  if (typeof window === 'undefined') return 'en';
-
-  try {
-    return localStorage.getItem('site-language') === 'ar'
-      ? 'ar'
-      : 'en';
-  } catch {
-    return 'en';
-  }
+export default function Navbar({ setLanguage }) {
+  const { pathname } = useLocation()
+  return <Navigation key={pathname} setLanguage={setLanguage} />
 }
 
-export default function Navbar() {
-  const [language, setLanguage] = useState(getInitialLanguage);
+function Navigation({ setLanguage }) {
+  const language = useLanguage()
+  const arabic = language === 'ar'
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const location = useLocation();
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
   const wasOpenRef = useRef(false);
@@ -78,20 +72,6 @@ export default function Navbar() {
     ...item,
     label: t[item.key],
   }));
-
-  // Language and document direction
-  useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-      language === 'ar' ? 'rtl' : 'ltr';
-
-    try {
-      localStorage.setItem('site-language', language);
-      window.dispatchEvent(new Event('site-language-change'));
-    } catch {
-      // Storage may be unavailable.
-    }
-  }, [language]);
 
   // Scroll-aware navbar
   useEffect(() => {
@@ -109,11 +89,6 @@ export default function Navbar() {
       window.removeEventListener('scroll', updateScroll);
     };
   }, []);
-
-  // Close menu on navigation
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
 
   // Lock scroll and manage keyboard focus
   useEffect(() => {
@@ -260,7 +235,7 @@ export default function Navbar() {
                 language === 'ar' ? 'navbar__lang-active' : ''
               }
             >
-              AR
+              {arabic ? "عربي" : "AR"}
             </span>
           </button>
 
@@ -294,7 +269,7 @@ export default function Navbar() {
         <div className="navbar__mobile-inner">
           <div className="navbar__mobile-top">
             <span className="navbar__mobile-eyebrow">
-              / NAVIGATION
+              {arabic ? "/ القائمة" : "/ NAVIGATION"}
             </span>
 
             <span className="navbar__mobile-count">

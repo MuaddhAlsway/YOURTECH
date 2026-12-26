@@ -1,3 +1,4 @@
+import { useLanguage } from '../../language'
 
 
 import {
@@ -87,31 +88,16 @@ const services = [
         'لوحات تحكم ومنصات وأنظمة مخصصة تلائم احتياجات الأعمال وعملياتها الفعلية.',
     },
   },
-  {
-    id: 'ai',
-    comingSoon: true,
-    number: '05',
-    en: {
-      category: 'INTELLIGENT SYSTEMS',
-      title: 'AI & Automation',
-      description:
-        'Intelligent integrations and automated workflows that reduce repetitive work.',
-    },
-    ar: {
-      category: 'الأنظمة الذكية',
-      title: 'الذكاء الاصطناعي والأتمتة',
-      description:
-        'تكاملات ذكية وسير عمل آلي يقلل المهام المتكررة ويعزز الإنتاجية.',
-    },
-  },
 ];
+
+const serviceCount = String(services.length).padStart(2, '0');
 
 const translations = {
   en: {
     eyebrow: '05 / OUR CAPABILITIES',
     heading: "WE DON'T JUST BUILD.",
     accent: "WE CREATE WHAT'S NEXT.",
-    subtitle: 'Five disciplines. One connected digital ecosystem.',
+    subtitle: 'Four disciplines. One connected digital ecosystem.',
     discover: 'Explore All Services',
     view: 'Explore Service',
     drag: 'DRAG TO EXPLORE',
@@ -122,8 +108,8 @@ const translations = {
   ar: {
     eyebrow: '05 / خدماتنا',
     heading: 'نحن لا نكتفي بالتطوير.',
-    accent: 'بل نصنع ما يأتي بعده.',
-    subtitle: 'خمسة تخصصات. منظومة رقمية متكاملة.',
+    accent: 'بل نصنع اللي بعده.',
+    subtitle: 'أربعة تخصصات. منظومة رقمية متكاملة.',
     discover: 'اكتشف جميع خدماتنا',
     view: 'استكشف الخدمة',
     drag: 'اسحب للاستكشاف',
@@ -137,17 +123,8 @@ const wrapIndex = (index) =>
   ((index % services.length) + services.length) %
   services.length;
 
-const getLanguage = () => {
-  if (typeof document === 'undefined') return 'en';
-
-  return document.documentElement.lang
-    .toLowerCase()
-    .startsWith('ar')
-    ? 'ar'
-    : 'en';
-};
-
 export default function ServicesShowcase() {
+  const language = useLanguage()
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const cardsRef = useRef([]);
@@ -155,7 +132,6 @@ export default function ServicesShowcase() {
   const dragRef = useRef(null);
   const animationRef = useRef(null);
 
-  const [language, setLanguage] = useState(getLanguage);
   const [activeIndex, setActiveIndex] = useState(2);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -163,18 +139,7 @@ export default function ServicesShowcase() {
   const isArabic = language === 'ar';
   const activeService = services[activeIndex];
 
-  useEffect(() => {
-    const updateLanguage = () => setLanguage(getLanguage());
-    updateLanguage();
 
-    const observer = new MutationObserver(updateLanguage);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['lang'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const media = window.matchMedia(
@@ -268,12 +233,13 @@ export default function ServicesShowcase() {
 
         const visualSign = isArabic ? -sign : sign;
 
-        const x = visualSign * positions.x[abs];
+        const x = abs === services.length / 2 ? 0 : visualSign * positions.x[abs];
         const y = positions.y[abs];
         const z = positions.z[abs];
         const scale = positions.scale[abs];
         const rotationY = -visualSign * positions.rotation[abs];
-        const opacity = positions.opacity[abs];
+        // Hide the opposite card to keep the four-card carousel symmetric.
+        const opacity = abs === services.length / 2 ? 0 : positions.opacity[abs];
 
         // The active card stays in front.
         card.style.zIndex = String(10 - abs);
@@ -475,18 +441,12 @@ export default function ServicesShowcase() {
                 aria-roledescription="slide"
                 aria-label={`${service.number}: ${content.title}`}
               >
-                <div className="services-showcase__card-shade" />
 
                 <div className="services-showcase__card-top">
-                  <span>{service.number} / 05</span>
+                  <span>{service.number} / {serviceCount}</span>
                   <span>YOURTECH®</span>
                 </div>
 
-                {service.comingSoon && (
-                  <span className="services-showcase__coming-soon">
-                    {language === 'ar' ? 'قريباً' : 'COMING SOON'}
-                  </span>
-                )}
 
                 <div className="services-showcase__card-bottom">
                   <span>{content.category}</span>
@@ -535,7 +495,7 @@ export default function ServicesShowcase() {
         <div className="services-showcase__detail">
           <div className="services-showcase__detail-number">
             <span>{activeService.number}</span>
-            <span>/ 05</span>
+            <span>/ {serviceCount}</span>
           </div>
 
           <div

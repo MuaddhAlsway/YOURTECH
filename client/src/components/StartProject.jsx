@@ -1,3 +1,4 @@
+import { useLanguage } from '../language'
 
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -24,32 +25,31 @@ const copy = {
     button: 'Start a Project',
     bottomLeft: 'GOOD IDEAS DESERVE GREAT EXECUTION.',
     bottomRight: 'YOUR NEXT MOVE STARTS HERE.',
-    watermark: 'LET’S TALK',
     floatingLabel: 'PROJECT BRIEF',
     floatingValue: 'YOUR NEXT BIG IDEA',
   },
   ar: {
-    eyebrow: 'يورتك / مشاريع جديدة',
-    availability: 'خلّنا نبني شيئًا مميزًا',
-    cardLabel: 'رسالة من يورتك',
+    eyebrow: 'يورتيك / مشاريع جديدة',
+    availability: 'خلّنا نبني شي مميّز',
+    cardLabel: 'رسالة من يورتيك',
     cardTitle: 'كل فكرة كبيرة لها بداية.',
     cardText:
-      'شاركنا فكرتك، وسنساعدك في اختيار الطريق المناسب لتحويلها إلى واقع.',
-    cardFooter: 'يورتك — شريكك الرقمي',
+      'علّمنا عن فكرتك، وبنساعدك تختار كيف تبدأ فيها.',
+    cardFooter: 'يورتيك — شريكك الرقمي',
     headingOne: 'عندك مشروع؟',
     headingTwo: 'خلّنا نشتغل سوا.',
     description:
-      'عندك فكرة أو تحدٍ أو مشروع طموح؟ خلّنا نكتشف معًا كيف نحوله إلى تجربة رقمية مميزة.',
+      'عندك فكرة أو تحدٍ أو مشروع طموح؟ خلّنا نشوف سوا كيف نحوّله لتجربة رقمية مميّزة.',
     button: 'ابدأ مشروعك',
-    bottomLeft: 'الأفكار العظيمة تستحق تنفيذًا مميزًا.',
+    bottomLeft: 'الأفكار العظيمة تستحق تنفيذًا مميّز.',
     bottomRight: 'خطوتك القادمة تبدأ من هنا.',
-    watermark: 'خلّنا نتكلم',
     floatingLabel: 'ملف المشروع',
     floatingValue: 'فكرتك الكبيرة القادمة',
   },
 }
 
-export default function StartProject({ language = 'en' }) {
+export default function StartProject() {
+  const language = useLanguage()
   const sectionRef = useRef(null)
   const panelRef = useRef(null)
   const cardRef = useRef(null)
@@ -319,9 +319,7 @@ export default function StartProject({ language = 'en' }) {
           </div>
         </div>
 
-        <div className="start-project__watermark" aria-hidden="true">
-          {t.watermark}
-        </div>
+        <div className="start-project__watermark" lang="en" dir="ltr" aria-hidden="true">LET’S TALK</div>
 
         <footer className="start-project__footer">
           <span>{t.bottomLeft}</span>

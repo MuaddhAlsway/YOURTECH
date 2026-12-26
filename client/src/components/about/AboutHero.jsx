@@ -1,3 +1,4 @@
+import { useLanguage } from '../../language'
 
 import { useEffect, useRef } from 'react';
 import { ArrowDownRight } from 'lucide-react';
@@ -10,6 +11,7 @@ import '../../styles/about/AboutHero.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const AboutHero = () => {
+  const arabic = useLanguage() === 'ar'
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
 
@@ -89,8 +91,8 @@ const AboutHero = () => {
     >
       <div className="about-hero__container">
         <div className="about-hero__top about-hero__eyebrow">
-          <span>YOURTECH® / ABOUT US</span>
-          <span>BASED IN SAUDI ARABIA</span>
+          <span>{arabic ? "يورتيك / من حنّا" : "YOURTECH® / ABOUT US"}</span>
+          <span>{arabic ? "مقرّنا في السعودية" : "BASED IN SAUDI ARABIA"}</span>
         </div>
 
         <div className="about-hero__content">
@@ -98,13 +100,13 @@ const AboutHero = () => {
             <h1 id="about-hero-title">
               <span className="about-hero__line-wrap">
                 <span className="about-hero__line">
-                  WE BUILD
+                  {arabic ? "نبني" : "WE BUILD"}
                 </span>
               </span>
 
               <span className="about-hero__line-wrap">
                 <span className="about-hero__line about-hero__line--accent">
-                  WHAT'S NEXT.
+                  {arabic ? "اللي جاي." : "WHAT'S NEXT."}
                 </span>
               </span>
             </h1>
@@ -116,7 +118,7 @@ const AboutHero = () => {
               onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
               ref={imageRef}
               src={aboutHeroImage}
-              alt="Futuristic Saudi creative portrait"
+              alt={arabic ? "صورة فنية سعودية بطابع مستقبلي" : "Futuristic Saudi creative portrait"}
               className="about-hero__image"
             />
 
@@ -124,27 +126,27 @@ const AboutHero = () => {
               className="about-hero__visual-label"
               aria-hidden="true"
             >
-              FUTURE / 001
+              {arabic ? "المستقبل / 001" : "FUTURE / 001"}
             </span>
           </div>
         </div>
 
         <div className="about-hero__bottom">
           <p className="about-hero__description">
-            Technology with purpose.
+            {arabic ? "تقنية لها هدف." : "Technology with purpose."}
             <br />
-            Design with impact.
+            {arabic ? "وتصميم يترك أثر." : "Design with impact."}
           </p>
 
           <span className="about-hero__index">
-            INDEPENDENT DIGITAL STUDIO
+            {arabic ? "استوديو رقمي مستقل" : "INDEPENDENT DIGITAL STUDIO"}
           </span>
 
           <button
             type="button"
             className="about-hero__scroll"
             onClick={scrollToNext}
-            aria-label="Scroll to next section"
+            aria-label={arabic ? "انزل للقسم اللي بعده" : "Scroll to next section"}
           >
             <ArrowDownRight size={25} strokeWidth={1.5} />
           </button>

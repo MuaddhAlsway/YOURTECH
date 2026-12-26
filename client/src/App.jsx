@@ -1,3 +1,6 @@
+import { useState, useLayoutEffect } from 'react'
+import { LanguageContext } from './language'
+import './styles/arabic.css'
 
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
@@ -13,14 +16,36 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const PrivacyPolicy = lazy(() => import('./components/LegalPage').then(({ default: LegalPage }) => ({ default: () => <LegalPage type="privacy" /> })));
 const Terms = lazy(() => import('./components/LegalPage').then(({ default: LegalPage }) => ({ default: () => <LegalPage type="terms" /> })));
 
+function getInitialLanguage() {
+  if (typeof window === 'undefined') return 'en';
+
+  try {
+    return localStorage.getItem('site-language') === 'ar'
+      ? 'ar'
+      : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
 export default function App() {
+  const [language, setLanguage] = useState(getInitialLanguage)
+  const arabic = language === 'ar'
+  useLayoutEffect(() => {
+    document.documentElement.lang = arabic ? 'ar-SA' : 'en'
+    document.documentElement.dir = arabic ? 'rtl' : 'ltr'
+    try {
+      localStorage.setItem('site-language', language)
+    } catch { /* Keep the in-memory preference when storage is blocked. */ }
+  }, [language, arabic])
+
   return (
-    <>
+    <LanguageContext.Provider value={language}>
       <RouteSEO />
-      <Navbar />
+      <Navbar setLanguage={setLanguage} />
 
       <main>
-        <Suspense fallback={<div className="route-loading" aria-label="Loading page" />}>
+        <Suspense fallback={<div className="route-loading" aria-label={arabic ? "جارٍ تحميل الصفحة" : "Loading page"} />}>
         <Routes>
          <Route path="/" element={<Home />} />
            <Route path="/about" element={<About />} />
@@ -33,6 +58,6 @@ export default function App() {
         </Suspense>
       </main>
       <ScrollToTop />
-    </>
+    </LanguageContext.Provider>
   );
 }

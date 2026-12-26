@@ -1,3 +1,4 @@
+import { useLanguage } from '../../language'
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, ArrowLeft } from 'lucide-react';
@@ -82,7 +83,9 @@ const points = [
   [65, 88],
 ];
 
-function OurProcess({ language = 'en' }) {
+function OurProcess() {
+  const language = useLanguage()
+  const arabic = language === 'ar'
   const sectionRef = useRef(null);
   const boardRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
@@ -308,11 +311,11 @@ function OurProcess({ language = 'en' }) {
           </span>
 
           <span className="op-board-label op-board-label-right">
-            DIGITAL
+            {arabic ? "منظومة" : "DIGITAL"}
             <br />
-            THINKING
+            {arabic ? "تفكير" : "THINKING"}
             <br />
-            SYSTEM
+            {arabic ? "رقمية" : "SYSTEM"}
           </span>
 
           {stages.map((stage, index) => (

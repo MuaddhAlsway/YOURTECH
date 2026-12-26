@@ -397,3 +397,12 @@
     display: none;
   }
 }
+
+html[dir="rtl"] .about-hero__visual {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .about-hero__heading {
+  text-align: right;
+}

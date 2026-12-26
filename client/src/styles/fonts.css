@@ -1,0 +1,186 @@
+@font-face {
+  font-family: "Lyon Arabic Display";
+  src: url("../assets/font/lyon-arabic-display-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-Bold-BF65727125c8d1d.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-BoldItalic-BF65727125bbde7.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-Italic-BF65727125bac9a.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-Light-BF65727125c722b.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-LightItalic-BF65727125587fd.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-Medium-BF65727125b8683.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-MediumItalic-BF65727125cee95.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-Regular-BF65727125d566e.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-Semibold-BF65727125c6fc9.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Display";
+  src: url("../assets/font/atyp-font-family/AtypDisplayTRIAL-SemiboldItalic-BF65727125d05ac.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-Bold-BF65727125ceed1.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-BoldItalic-BF65727125c1be0.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-Italic-BF65727125c22d6.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-Light-BF657271260361b.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-LightItalic-BF65727125becd9.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-Medium-BF65727125d9c4c.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-MediumItalic-BF65727125cdb51.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-Regular-BF65727125ea126.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-Semibold-BF65727125e65f1.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atyp Text";
+  src: url("../assets/font/atyp-font-family/AtypTextTRIAL-SemiboldItalic-BF65727125bc15d.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-text: "Lyon Arabic Display", "Atyp Text", "Segoe UI", sans-serif;
+  --font-display: "Lyon Arabic Display", "Atyp Display", "Segoe UI", sans-serif;
+}
+
+/* Keep the shared typefaces when a section uses a local font shorthand. */
+body, #root *, #root *::before, #root *::after, #root ::placeholder {
+  font-family: var(--font-text) !important;
+}
+
+#root :is(h1, h2, h3, h4, h5, h6, #pulse-title, .hero__watermark,
+  .start-project__watermark, .lets-build-future__backprint,
+  .services-cta__stamp, .service-pulse__words, .our-vision__cover strong),
+#root :is(h1, h2, h3, h4, h5, h6, #pulse-title, .service-pulse__words) *,
+#root :is(.site-footer, .service-sequence, .our-philosophy)::before {
+  font-family: var(--font-display) !important;
+}

@@ -1,3 +1,4 @@
+import { useLanguage } from '../../language'
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -9,7 +10,6 @@ import {
   Layers3,
   PenTool,
   Code2,
-  Cpu,
 } from 'lucide-react';
 
 import heroPortrait from '../../assets/optimized/Hero010-desktop.webp';
@@ -41,12 +41,10 @@ const content = {
       'Product',
       'Design',
       'Engineering',
-      'AI & Data',
     ],
     experience: 'Digital Experiences',
     location: 'Built for the Future',
     scroll: 'Scroll Down',
-    wordmark: 'YOURTECH',
     slides: [
       'Design to Build.',
       'Ideas to Impact.',
@@ -56,12 +54,12 @@ const content = {
   ar: {
     eyebrow: 'وكالة تقنية إبداعية',
     line1: 'نصنع',
-    line2: 'ما يأتي',
-    line3: 'بعد ذلك.',
+    line2: 'اللي',
+    line3: 'جاي.',
     slideCopy: [
-      { line2: 'ما يأتي', line3: 'بعد ذلك.', description: 'نحوّل الأفكار الطموحة إلى تجارب ومنتجات وأنظمة رقمية استثنائية.' },
-      { line2: 'الأفكار', line3: 'إلى تأثير.', description: 'نحوّل الأفكار الجريئة إلى منتجات مؤثرة تدفع الأعمال إلى الأمام.' },
-      { line2: 'أنظمة', line3: 'تتوسع.', description: 'نبني أنظمة رقمية موثوقة للنمو والتأثير طويل المدى.' },
+      { line2: 'اللي', line3: 'جاي.', description: 'نحوّل الأفكار الطموحة إلى تجارب ومنتجات وأنظمة رقمية استثنائية.' },
+      { line2: 'منتجات', line3: 'تفرق.', description: 'نحوّل الأفكار الجريئة إلى منتجات مؤثرة تدفع الأعمال إلى الأمام.' },
+      { line2: 'أنظمة', line3: 'تكبر معك.', description: 'نبني أنظمة رقمية موثوقة للنمو والتأثير طويل المدى.' },
     ],
     description:
       'نحوّل الأفكار الطموحة إلى تجارب ومنتجات وأنظمة رقمية استثنائية.',
@@ -73,12 +71,10 @@ const content = {
       'المنتجات',
       'التصميم',
       'البرمجة',
-      'الذكاء الاصطناعي',
     ],
     experience: 'تجارب رقمية مبتكرة',
     location: 'نصنع المستقبل',
     scroll: 'مرّر للأسفل',
-    wordmark: 'YOURTECH',
     slides: [
       'من التصميم إلى التنفيذ.',
       'من الفكرة إلى التأثير.',
@@ -87,23 +83,13 @@ const content = {
   },
 };
 
-const icons = [Layers3, PenTool, Code2, Cpu];
+const icons = [Layers3, PenTool, Code2];
 const heroImages = [heroPortrait, heroPortrait02, heroPortrait03];
 
-export default function Hero({ language }) {
-  const [selectedLanguage, setSelectedLanguage] = useState(
-    language || (localStorage.getItem('site-language') === 'ar' ? 'ar' : 'en')
-  );
-
-  useEffect(() => {
-    const syncLanguage = () => {
-      setSelectedLanguage(localStorage.getItem('site-language') === 'ar' ? 'ar' : 'en');
-    };
-    window.addEventListener('site-language-change', syncLanguage);
-    return () => window.removeEventListener('site-language-change', syncLanguage);
-  }, []);
-
-  const lang = selectedLanguage === 'ar' ? 'ar' : 'en';
+export default function Hero() {
+  const language = useLanguage()
+  const arabic = language === 'ar'
+  const lang = language;
   const t = content[lang];
 
   const [activeSlide, setActiveSlide] = useState(0);
@@ -148,18 +134,15 @@ export default function Hero({ language }) {
       <div className="hero__container">
 
         {/* Oversized background branding */}
-        <div className="hero__watermark" aria-hidden="true">
-          {t.wordmark}
-        </div>
+        <div className="hero__watermark" lang="en" dir="ltr" aria-hidden="true">YOURTECH</div>
 
         {/* Central portrait */}
         <div className="hero__portrait-wrap" aria-hidden="true">
           <div className="hero__portrait-glow" />
 
           <img
-            loading={activeSlide === 0 ? 'eager' : 'lazy'}
+            loading="eager"
             decoding="async"
-            onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
             src={heroImages[activeSlide]}
             srcSet={activeSlide === 0 ? `${heroPortraitMobile} 480w, ${heroPortrait800} 800w, ${heroPortraitTablet} 960w, ${heroPortrait} 1440w` : undefined}
             sizes="(max-width: 600px) 88vw, (max-width: 1024px) 60vw, 54vw"
@@ -208,7 +191,7 @@ export default function Hero({ language }) {
 
           <div className="hero__signature">
             <span className="hero__signature-mark" />
-            <span>DESIGN / DEVELOPMENT / INNOVATION</span>
+            <span>{arabic ? "تصميم / تطوير / ابتكار" : "DESIGN / DEVELOPMENT / INNOVATION"}</span>
           </div>
         </div>
 
@@ -252,7 +235,7 @@ export default function Hero({ language }) {
                         : ''
                     }`}
                     onClick={() => setActiveSlide(index)}
-                    aria-label={`Show slide ${index + 1}`}
+                    aria-label={`${arabic ? "اعرض الشريحة" : "Show slide"} ${index + 1}`}
                     aria-pressed={activeSlide === index}
                   />
                 ))}
@@ -262,7 +245,7 @@ export default function Hero({ language }) {
                 <button
                   type="button"
                   onClick={previousSlide}
-                  aria-label="Previous slide"
+                  aria-label={arabic ? "الشريحة السابقة" : "Previous slide"}
                 >
                   <ArrowLeft size={16} />
                 </button>
@@ -270,7 +253,7 @@ export default function Hero({ language }) {
                 <button
                   type="button"
                   onClick={nextSlide}
-                  aria-label="Next slide"
+                  aria-label={arabic ? "الشريحة التالية" : "Next slide"}
                 >
                   <ArrowRight size={16} />
                 </button>

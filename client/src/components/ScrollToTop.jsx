@@ -1,9 +1,11 @@
+import { useLanguage } from '../language'
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import '../styles/ScrollToTop.css'
 
 export default function ScrollToTop() {
+  const arabic = useLanguage() === 'ar'
   const [visible, setVisible] = useState(false)
   const { pathname } = useLocation()
 
@@ -18,5 +20,5 @@ export default function ScrollToTop() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return <button className={`scroll-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top"><ArrowUp size={19} /></button>
+  return <button className={`scroll-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={arabic ? "ارجع لأعلى الصفحة" : "Scroll to top"}><ArrowUp size={19} /></button>
 }
