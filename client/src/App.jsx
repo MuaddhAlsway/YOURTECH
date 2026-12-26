@@ -17,14 +17,10 @@ const PrivacyPolicy = lazy(() => import('./components/LegalPage').then(({ defaul
 const Terms = lazy(() => import('./components/LegalPage').then(({ default: LegalPage }) => ({ default: () => <LegalPage type="terms" /> })));
 
 function getInitialLanguage() {
-  if (typeof window === 'undefined') return 'en';
-
   try {
-    return localStorage.getItem('site-language') === 'ar'
-      ? 'ar'
-      : 'en';
+    return window.localStorage.getItem('site-language') === 'en' ? 'en' : 'ar';
   } catch {
-    return 'en';
+    return 'ar';
   }
 }
 
